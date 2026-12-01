@@ -1,0 +1,39 @@
+From 68d63d45fa3166e4dd4eba5081fe3ade33725f03 Mon Sep 17 00:00:00 2001
+From: scanunicco <Scanuproductions@gmail.com>
+Date: Mon, 30 Nov 2026 18:30:25 -0800
+Subject: [PATCH] aes: treat a NULL SBK as the all-zero key in cmac_hash
+
+Devices in ODM open mode have no SBK burned, and rcm1_sign_msg passes
+sbk == NULL for them. cmac_hash hands that pointer straight to
+CMAC<AES>, which copies AES::DEFAULT_KEYLENGTH bytes from it, so
+tegrarcm segfaults in initialize_rcm before sending anything (seen
+with Crypto++ 8.8.0). The key of an open-mode device is all zeros,
+not absent, so use a zeroed key when sbk is NULL.
+
+Tested on a Tegra30 (Microsoft Surface RT) after fusee-gelee
+(patch_irom): tegrarcm no longer crashes and RAM-loads U-Boot.
+---
+ src/aes.cpp | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/src/aes.cpp b/src/aes.cpp
+index f292cc1..00e5b12 100644
+--- a/src/aes.cpp
++++ b/src/aes.cpp
+@@ -90,6 +90,13 @@ extern "C" int cmac_hash(const uint8_t *msg, uint32_t len, uint8_t *cmac_buf, co
+ 	string plain(reinterpret_cast<const char*>(msg), len);
+ 	string mac, encoded;
+ 
++	// Open-mode Tegra devices have no burned SBK; callers pass sbk == NULL
++	// for them. The key is then all zeros, not a null pointer -- Crypto++
++	// copies DEFAULT_KEYLENGTH bytes from this pointer, so NULL segfaults.
++	static const uint8_t ZERO_SBK[AES::DEFAULT_KEYLENGTH] = {};
++	if (!sbk)
++		sbk = ZERO_SBK;
++
+ 	if (len % AES::BLOCKSIZE) {
+ 		fprintf(stderr, "Data len %" PRIu32 " is not blocksize aligned!\n", len);
+ 		return 1;
+-- 
+2.54.0
+

@@ -72,7 +72,8 @@ patch_target() {
 			;;
 		tegrarcm)
 			apply_patches "$SRC/fusee-tools/tegrarcm" \
-				"$P/fusee/0001-main-send-GET_PLATFORM_INFO-before-reading-the-BCT.patch"
+				"$P/fusee/0001-main-send-GET_PLATFORM_INFO-before-reading-the-BCT.patch" \
+				"$P/fusee/0002-aes-treat-a-NULL-SBK-as-the-all-zero-key-in-cmac_has.patch"
 			;;
 	esac
 }
