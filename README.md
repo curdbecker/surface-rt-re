@@ -64,6 +64,26 @@ On the device itself, `srt_uboot.py` writes `/dev/mmcblk0boot0` and `boot1` dire
 `bootstrap` runs fusee-launcher, tegrarcm and fastboot as the user who invoked sudo. If that user has no udev rule
 for the APX device (`0955:7130`), add `--usb-as-root` to run them as root as well.
 
+### Installing postmarketOS
+
+pmaports' `microsoft-surface-rt` image boots under U-Boot: U-Boot's EFI boot method starts its systemd-boot. Write
+the image to the user area through U-Boot's boot menu (hold Volume-Down at power-on, then "mount internal storage",
+which exposes the eMMC over USB), for example with `pmbootstrap install --sdcard=/dev/sdX`.
+
+The image's boot entry selects `tegra30-microsoft-surface-rt-efi.dtb`, which is meant for the factory UEFI. That
+device tree declares the UEFI's secure monitor (`firmware/trusted-foundations`), which does not run under U-Boot,
+so the kernel stops at its first monitor call, before it prints anything. It also limits the RAM to 1 GiB. Point
+the entry at the plain device tree, which is on the same partition. With the boot partition exposed again from the
+boot menu:
+
+```sh
+mcopy -i /dev/sdX1 ::/loader/entries/pmos.conf .
+sed -i 's|^devicetree .*|devicetree dtbs/tegra30-microsoft-surface-rt.dtb|' pmos.conf
+mcopy -o -i /dev/sdX1 pmos.conf ::/loader/entries/pmos.conf
+```
+
+A kernel upgrade that regenerates the entry brings the `-efi` device tree back.
+
 ## Boot chain and security analysis
 
 | Component | What | Where | Verified by | With |
