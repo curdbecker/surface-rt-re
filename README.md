@@ -61,6 +61,9 @@ What `bootstrap` does after the one APX entry:
 On the device itself, `srt_uboot.py` writes `/dev/mmcblk0boot0` and `boot1` directly, which is step 3 alone.
 `srt_uboot.py --help` lists the commands and where they find the boot partitions.
 
+`bootstrap` runs fusee-launcher, tegrarcm and fastboot as the user who invoked sudo. If that user has no udev rule
+for the APX device (`0955:7130`), add `--usb-as-root` to run them as root as well.
+
 ## Boot chain and security analysis
 
 | Component | What | Where | Verified by | With |

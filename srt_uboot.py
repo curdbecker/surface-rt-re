@@ -367,6 +367,8 @@ def _wait(timeout, probe):
 def _invoking_user(args):
     """subprocess keyword arguments that run a tool as the user who invoked sudo, so that only the eMMC write keeps
     root. Run as root without sudo there is no such user: ask once, then the tools run as root."""
+    if getattr(args, 'usb_as_root', False):
+        return {}
     uid = os.environ.get('SUDO_UID')
     if uid is None:
         print('running as root without sudo: fusee-launcher, tegrarcm and fastboot would run as root too')
@@ -561,6 +563,9 @@ def main(argv=None):
     pbs.add_argument('--no-install', action='store_true',
                      help='stop once the device is in disk mode; write nothing, do not reboot')
     pbs.add_argument('--no-reboot', action='store_true', help='stop after writing the eMMC; do not reboot the device')
+    pbs.add_argument('--usb-as-root', action='store_true',
+                     help='run fusee-launcher, tegrarcm and fastboot as root instead of the sudo user (use when '
+                     'your user has no udev rule for the APX device 0955:7130)')
     args = ap.parse_args(argv)
 
     restores = args.cmd == 'uninstall' or (args.cmd == 'bootstrap' and args.uninstall)
