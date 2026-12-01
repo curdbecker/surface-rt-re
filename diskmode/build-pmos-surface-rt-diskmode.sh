@@ -156,6 +156,15 @@ printf '/%s\n/usr/bin/srt-boottrace\n/usr/share/srt/boottrace.h\n/usr/share/srt/
 # udev package ships; an empty file means udev defaults.
 [ -e "$ROOT/usr/lib/udev/udev.conf" ] || : > "$ROOT/usr/lib/udev/udev.conf"
 
+# Newer systemd-udevd packages no longer install /sbin/udevd, which the
+# initramfs-extra file list still names; link it to the binary they ship.
+if [ ! -e "$ROOT/sbin/udevd" ]; then
+	UDEVD=$(cd "$ROOT" && find usr/lib/systemd usr/bin usr/sbin -name systemd-udevd 2>/dev/null | head -n 1)
+	[ -n "$UDEVD" ] || { echo "error: systemd-udevd binary not found" >&2; exit 1; }
+	ln -s "/$UDEVD" "$ROOT/sbin/udevd"
+	echo "Linked /sbin/udevd -> /$UDEVD"
+fi
+
 # postmarketos-initramfs patches, in order (see their headers): several pmos.usb-storage= LUNs, debug-shell console
 for p in "$SELF"/00*-initramfs-*.patch; do
 	patch -d "$ROOT" -p1 --forward < "$p" >/dev/null ||

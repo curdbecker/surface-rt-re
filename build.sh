@@ -72,7 +72,8 @@ patch_target() {
 			;;
 		tegrarcm)
 			apply_patches "$SRC/fusee-tools/tegrarcm" \
-				"$P/fusee/0001-main-send-GET_PLATFORM_INFO-before-reading-the-BCT.patch"
+				"$P/fusee/0001-main-send-GET_PLATFORM_INFO-before-reading-the-BCT.patch" \
+				"$P/fusee/0002-aes-treat-a-NULL-SBK-as-the-all-zero-key-in-cmac_has.patch"
 			;;
 	esac
 }
@@ -157,7 +158,7 @@ if [ -n "$container" ]; then
 	# no build context: the image copies nothing, the checkout is mounted
 	docker build -q -t "$IMAGE" - <"$SRC/Dockerfile" >/dev/null
 	# shellcheck disable=SC2086 # one target per word
-	docker run --rm -v "$SRC:/src" -v "$OUT:/out" -e OUT=/out -e PATCHES_APPLIED=1 "$IMAGE" $container
+	docker run --rm --security-opt label=disable --cap-add MKNOD --cap-add SYS_CHROOT -v "$SRC:/src" -v "$OUT:/out" -e OUT=/out -e PATCHES_APPLIED=1 "$IMAGE" $container
 fi
 for t in $host; do
 	case $t in
