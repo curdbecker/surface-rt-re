@@ -189,6 +189,65 @@ FUNCTIONS = {
     0x8080ba58: ('dcache_disable', False, 'clear SCTLR.C', 'void dcache_disable(void);'),
     0x8080ba90: ('icache_disable', False, 'clear SCTLR.I', 'void icache_disable(void);'),
     0x8080ba14: ('mmu_disable', False, 'clear SCTLR.M, then TLBIALL + BPIALL', 'void mmu_disable(void);'),
+    # edk2 SerialPortLib, DebugLib and BasePrintLib, with their types from the edk2 declarations of the OpenSSL header.
+    0x8080b75c: ('mmio_read8', False, None, 'u8 mmio_read8(volatile u8 *reg);'),
+    0x8080b764: ('mmio_write8', False, 'returns the value written', 'u8 mmio_write8(volatile u8 *reg, u8 value);'),
+    0x8080c724: ('AsciiStrLen', False, None, None),
+    0x80852d68: ('uart_base', False, 'port 1..5 = UARTA..UARTE (uart_bases), else NULL', 'u8 *uart_base(u32 port);'),
+    0x8080d608: ('serial_port_uart_base', False, 'the UART of the debug port in the platform data (word +4 of the '
+                 'structure sub_8080D52C returns); UARTA if that port is 0', 'u8 *serial_port_uart_base(void);'),
+    0x8080d640: ('SerialPortInitialize', False, 'only caches the UART base in serial_port_base; sets neither baud '
+                 'rate nor line format', 'RETURN_STATUS SerialPortInitialize(void);'),
+    0x8080d664: ('SerialPortPoll', False, 'LSR bit 0 (data ready)', 'BOOLEAN SerialPortPoll(void);'),
+    0x8080d6ac: ('SerialPortRead', False, 'blocks until NumberOfBytes bytes have arrived',
+                 'UINTN SerialPortRead(UINT8 *Buffer, UINTN NumberOfBytes);'),
+    0x8080d71c: ('SerialPortWrite', False, 'waits for LSR THRE (bit 5) before each byte',
+                 'UINTN SerialPortWrite(UINT8 *Buffer, UINTN NumberOfBytes);'),
+    0x808546ec: ('DebugPrint', False, 'prints only if ErrorLevel & 0x801fff8f (PcdDebugPrintErrorLevel); nothing '
+                 'calls it, because the build compiled DEBUG() out', None),
+    0x80854670: ('DebugAssert', False, 'prints "ASSERT %a(%d): %a"; its only caller is OpenSSLDie', None),
+    0x808554d8: ('BasePrintLibSPrintMarker', False, 'the formatter of all *Print functions: %a ASCII string, %s UCS-2 '
+                 'string, %d/%x 32-bit, %ld/%lx 64-bit, %r EFI_STATUS, %g GUID, %t time. Flags: 0x40 UCS-2 output, '
+                 '0x100 UCS-2 format. Returns the characters written without the NUL, which it always writes',
+                 'UINTN BasePrintLibSPrintMarker(CHAR8 *Buffer, UINTN BufferSize, UINTN Flags, const CHAR8 *Format, '
+                 'VA_LIST VaListMarker, BASE_LIST BaseListMarker);'),
+    0x808564ac: ('BasePrintLibSPrint', False, None,
+                 'UINTN BasePrintLibSPrint(CHAR8 *StartOfBuffer, UINTN BufferSize, UINTN Flags, '
+                 'const CHAR8 *FormatString, ...);'),
+    0x80855258: ('AsciiVSPrint', False, None,
+                 'UINTN AsciiVSPrint(CHAR8 *StartOfBuffer, UINTN BufferSize, const CHAR8 *FormatString, '
+                 'VA_LIST Marker);'),
+    0x80855220: ('AsciiBSPrint', False, None,
+                 'UINTN AsciiBSPrint(CHAR8 *StartOfBuffer, UINTN BufferSize, const CHAR8 *FormatString, '
+                 'BASE_LIST Marker);'),
+    0x8085528c: ('AsciiSPrint', False, 'snprintf with edk2 conversions (BasePrintLibSPrintMarker)',
+                 'UINTN AsciiSPrint(CHAR8 *StartOfBuffer, UINTN BufferSize, const CHAR8 *FormatString, ...);'),
+    0x808551c0: ('AsciiVSPrintUnicodeFormat', False, None,
+                 'UINTN AsciiVSPrintUnicodeFormat(CHAR8 *StartOfBuffer, UINTN BufferSize, '
+                 'const CHAR16 *FormatString, VA_LIST Marker);'),
+    0x80855188: ('AsciiBSPrintUnicodeFormat', False, None,
+                 'UINTN AsciiBSPrintUnicodeFormat(CHAR8 *StartOfBuffer, UINTN BufferSize, '
+                 'const CHAR16 *FormatString, BASE_LIST Marker);'),
+    0x808551f0: ('AsciiSPrintUnicodeFormat', False, None,
+                 'UINTN AsciiSPrintUnicodeFormat(CHAR8 *StartOfBuffer, UINTN BufferSize, '
+                 'const CHAR16 *FormatString, ...);'),
+    0x80855398: ('UnicodeVSPrint', False, 'BufferSize in bytes, as in all Unicode*Print functions',
+                 'UINTN UnicodeVSPrint(CHAR16 *StartOfBuffer, UINTN BufferSize, const CHAR16 *FormatString, '
+                 'VA_LIST Marker);'),
+    0x8085535c: ('UnicodeBSPrint', False, None,
+                 'UINTN UnicodeBSPrint(CHAR16 *StartOfBuffer, UINTN BufferSize, const CHAR16 *FormatString, '
+                 'BASE_LIST Marker);'),
+    0x808553cc: ('UnicodeSPrint', False, None,
+                 'UINTN UnicodeSPrint(CHAR16 *StartOfBuffer, UINTN BufferSize, const CHAR16 *FormatString, ...);'),
+    0x808552f8: ('UnicodeVSPrintAsciiFormat', False, None,
+                 'UINTN UnicodeVSPrintAsciiFormat(CHAR16 *StartOfBuffer, UINTN BufferSize, '
+                 'const CHAR8 *FormatString, VA_LIST Marker);'),
+    0x808552bc: ('UnicodeBSPrintAsciiFormat', False, None,
+                 'UINTN UnicodeBSPrintAsciiFormat(CHAR16 *StartOfBuffer, UINTN BufferSize, '
+                 'const CHAR8 *FormatString, BASE_LIST Marker);'),
+    0x8085532c: ('UnicodeSPrintAsciiFormat', False, None,
+                 'UINTN UnicodeSPrintAsciiFormat(CHAR16 *StartOfBuffer, UINTN BufferSize, '
+                 'const CHAR8 *FormatString, ...);'),
     0x8080ebb0: ('ERR_put_error', True, 'every call passes file NULL, line 0 (OPENSSL_NO_ERR)', None),
     0x808176b8: ('CRYPTO_malloc', True, None, None),
     0x808169fc: ('CRYPTO_malloc_locked', True, None, None),
@@ -235,6 +294,9 @@ DATA = {
     0x80875c78: ('emmc_geometry', 'EMMC_GEOMETRY', None),
     0x80875d08: ('use_backup_copy', 'u8', 'decide_use_backup result: use the boot0 backup NVDAUEFI entries'),
     0x80875d0c: ('heap_ctx', 'HEAP_CONTEXT *', 'active heap context; 0 -> heap_ctx_default'),
+    0x80875d10: ('serial_port_base', 'u8 *', 'UART base of the SerialPort* functions; 0 until the first of them runs'),
+    0x8086bbb4: ('uart_bases', 'u32[5]', 'UARTA..UARTE, indexed by uart_base'),
+    0x80876b1c: ('mVaListNull', 'VA_LIST', 'the VA_LIST the *BSPrint functions pass beside their BASE_LIST'),
     0x80876590: ('nvdauefi_ctx', 'NVDAUEFI_CTX', 'filled by find_nvdauefi_table; args[0..3] + the table region the '
                  'block selectors take by value'),
     0x80876830: ('uefidata', 'UEFIDATA_HEADER', 'copy of the UEFIDATA block (unsigned), from uefidata_read'),

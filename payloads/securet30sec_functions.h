@@ -16,6 +16,8 @@
 #define FN_heap_alloc 0x8080a5f8
 #define FN_reset_was_watchdog 0x8080b60c
 #define FN_wdt_arm 0x8080b67c
+#define FN_mmio_read8 0x8080b75c
+#define FN_mmio_write8 0x8080b764
 #define FN_mmio_read32 0x8080b78c
 #define FN_mmio_write32 0x8080b794
 #define FN_tlb_bp_invalidate_all 0x8080b81c
@@ -34,6 +36,12 @@
 #define FN_memset16 0x8080bf3c
 #define FN_memset32 0x8080bf54
 #define FN_memmove 0x8080c1c8
+#define FN_AsciiStrLen 0x8080c724
+#define FN_serial_port_uart_base 0x8080d608
+#define FN_SerialPortInitialize 0x8080d640
+#define FN_SerialPortPoll 0x8080d664
+#define FN_SerialPortRead 0x8080d6ac
+#define FN_SerialPortWrite 0x8080d71c
 #define FN_ERR_put_error 0x8080ebb1
 #define FN_OpenSSLDie 0x8081669d
 #define FN_CRYPTO_malloc_locked 0x808169fd
@@ -49,4 +57,21 @@
 #define FN_setup_memory_map 0x8084eac4
 #define FN_parse_nvdauefi_table 0x8084f5d8
 #define FN_memcpy 0x8084ffc0
+#define FN_uart_base 0x80852d68
+#define FN_DebugAssert 0x80854670
+#define FN_DebugPrint 0x808546ec
+#define FN_AsciiBSPrintUnicodeFormat 0x80855188
+#define FN_AsciiVSPrintUnicodeFormat 0x808551c0
+#define FN_AsciiSPrintUnicodeFormat 0x808551f0
+#define FN_AsciiBSPrint 0x80855220
+#define FN_AsciiVSPrint 0x80855258
+#define FN_AsciiSPrint 0x8085528c
+#define FN_UnicodeBSPrintAsciiFormat 0x808552bc
+#define FN_UnicodeVSPrintAsciiFormat 0x808552f8
+#define FN_UnicodeSPrintAsciiFormat 0x8085532c
+#define FN_UnicodeBSPrint 0x8085535c
+#define FN_UnicodeVSPrint 0x80855398
+#define FN_UnicodeSPrint 0x808553cc
+#define FN_BasePrintLibSPrintMarker 0x808554d8
+#define FN_BasePrintLibSPrint 0x808564ac
 #endif

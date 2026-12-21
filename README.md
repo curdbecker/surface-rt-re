@@ -107,6 +107,14 @@ TE image, runs at `0x80808000`; platform code ARM, OpenSSL and its glue Thumb-2.
   (the watchdog then resets into the backup copy); success (`verify_ok`) does cache/MMU teardown and
   jumps.
 
+#### Serial and screen output
+
+The stage links edk2's SerialPortLib, DebugLib and BasePrintLib. `SerialPortWrite` sends bytes to the UART of the
+debug port in the platform data, UARTA by default, and sets no baud rate. `DebugPrint` and `AsciiSPrint` format with
+edk2's conversions: `%a` takes an ASCII string, `%s` a UCS-2 string. The build compiled `DEBUG()` out, so nothing
+calls `DebugPrint`, and only `DebugAssert`, which `OpenSSLDie` calls, writes to the UART. The stage has no display
+code: it enables the DISP1 and HOST1X clocks but never accesses the display controller.
+
 #### The eMMC `NVDAUEFI` table
 
 From `data/emmc/boot0.bin`, `boot1.bin`. The table is at boot0 offset `0x8000`; each entry is `type`, `device`
