@@ -339,3 +339,14 @@ here. Addresses given to the tools are runtime addresses (image base + RVA).
 | `diskmode/` | the disk-mode image: `build-pmos-surface-rt-diskmode.sh` + the `00*-initramfs-*.patch` series (a `fastboot boot` pmOS image that exposes the eMMC as USB mass storage), `srt-boottrace` (its boot-trace read-out) |
 | `patches/` | `linux-libre-tegra/` (the Surface RT patches against the libre-tegra kernel: the serial-tegra DMA residue, and kCFI types for the Tegra sleep routines that C calls through pointers, which CPU offline and suspend need); `u-boot/` (the `u-boot` series: the Surface RT board code and boot command, i.e. the normal `bootcmd` (first bootflow, else the boot menu) and the stub's launch marker read in board code, so a RAM preload over APX enters fastboot; the Type Cover as console input: a pass-through I2C bus for GPIO-detected hot-plugged devices, HID keyboard report handling shared with the Apple SPI keyboard, a polled HID-over-I2C keyboard driver, the Surface RT device tree and `stdin`; USB host storage and networking: VBUS (GPIO DD6) driven off in early board code instead of a device-tree hog, so the EHCI driver can switch it; and, outside the series, the boot-trace instrumentation, test only); and `fusee/` (the `fusee-tools` changes: tegrarcm `GET_PLATFORM_INFO` order, the fusee-launcher macOS teardown fix, and the scripts' switch to tegrarcm). `build.sh` applies the `u-boot` and `fusee` series to the submodules |
 | `data/` | the inputs and reference material: the decrypted bootloader and eMMC boot dumps, the SPI-flash and PMIC dumps, ACPI tables, and the Windows driver package (large, kept local) |
+
+## License
+
+The work of this repository is dual-licensed under the MIT license or the GNU General Public License, version 2 or
+any later version, at your option (`SPDX-License-Identifier: MIT OR GPL-2.0-or-later`). Each source file states this
+in its header, and the license texts are in [`LICENSES/`](LICENSES). This holds for the code, the scripts, the
+payloads, the documentation and the build files.
+
+The patches in `patches/` and `diskmode/` change other projects and carry the licenses of the projects that they
+change. The files that are generated from third-party sources (`securet30sec_openssl.h` and `.json`), the submodules
+and the material in `data/` are not covered by these licenses.

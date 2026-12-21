@@ -2,7 +2,8 @@
 name = "surface-rt-re"
 description = "Surface RT (Tegra30) reverse engineering: boot firmware (first stage + emulator), boot chain, platform"
 readme = "README.md"
-license = "MIT"
+license = "MIT OR GPL-2.0-or-later"
+license-files = ["LICENSES/*"]
 requires-python = ">=3.10"
 version = "0.1.0"
 dependencies = [

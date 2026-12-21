@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 """TE or PE image (UEFI modules of the Surface RT firmware) mapped at its image base, with ARM/Thumb disassemblers."""
 import struct
 

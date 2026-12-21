@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 """The eMMC NVDAUEFI table and UEFIDATA block, read from a boot partition's bytes the way the first stage reads them.
 
 Layouts and values come from securet30sec.h (through securet30sec_loader). Inconsistent tables raise ValueError.

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 """
 securet30sec_loader.py - IDA loader for the Surface RT first stage (SecureT30Sec), from the decrypted boot-flash
 bootloader (firmware volume + NVDASPICERTIFICA block, e.g. data/spi-flash/leander-bootloader-decrypted.bin).

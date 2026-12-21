@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: MIT OR GPL-2.0-or-later */
+/* Copyright (c) 2026 Curd Becker */
 /*
  * Boot trace: how far a boot without a console got, read back in disk mode (README.md). Shared by the
  * trace stub (payloads/uboot_stub.S), an instrumented U-Boot (patches/u-boot/boottrace.patch, built with

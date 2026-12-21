@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: MIT OR GPL-2.0-or-later */
+/* Copyright (c) 2026 Curd Becker */
 /*
  * Surface RT first stage (SecureT30Sec): its data structures and the eMMC NVDAUEFI layout they describe.
  *

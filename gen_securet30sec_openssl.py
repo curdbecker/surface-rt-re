@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 """Generate the OpenSSL knowledge the SecureT30Sec loader uses: a preprocessed header and an identification table.
 
     uv run tools/surface-rt/gen_securet30sec_openssl.py --tarball openssl-0.9.8l.tar.gz --edk2 EDK2_REPO

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 """Run the Surface RT first-stage boot code on a Unicorn CPU against a model of the Tegra30 SoC.
 
 The harness maps the image into DRAM, maps IRAM, and backs the peripheral aperture with a register model: registers

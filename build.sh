@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 # Builds what this repository needs, after applying its patches to the submodules:
 #   payloads  payloads/*.bin and payloads/securet30sec_functions.h (committed; see payloads/Makefile)
 #   u-boot    U-Boot from the u-boot submodule (surface-rt_defconfig): out/u-boot-dtb-tegra.bin (SPL + U-Boot

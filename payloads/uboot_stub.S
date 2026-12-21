@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: MIT OR GPL-2.0-or-later */
+/* Copyright (c) 2026 Curd Becker */
 @ Design-C loader stub for SecureT30Sec: boot U-Boot in place of the UEFI image.
 @
 @ Delivered by the first stage's unsigned pre-verification write: both NVDAUEFI image

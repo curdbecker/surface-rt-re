@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 # Payloads for the SecureT30Sec hijacks. Arm GNU Toolchain (arm-none-eabi); the .S files go through the C
 # preprocessor (gcc driver), so they include the shared headers. Build: make -C payloads
 #

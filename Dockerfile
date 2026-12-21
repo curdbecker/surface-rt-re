@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 # Build environment for build.sh's container targets (payloads, u-boot, fusee, diskmode), built and run by
 # build.sh: the image copies nothing, the checkout is mounted at /src and the results directory at /out. The
 # disk-mode build needs root and the CAP_SYS_CHROOT / CAP_MKNOD capabilities, which a default docker run grants

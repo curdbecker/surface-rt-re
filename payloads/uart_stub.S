@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: MIT OR GPL-2.0-or-later */
+/* Copyright (c) 2026 Curd Becker */
 @ Demo payload for the SecureT30Sec entry_offset hijack: print a line on Tegra UARTA, then return.
 @
 @ The first stage verifies the signed image, then does bx r0 to load_address + uefidata.entry_offset. entry_offset

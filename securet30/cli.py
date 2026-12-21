@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 """Command line for the Surface RT first-stage emulator.
 
     python -m securet30 run IMAGE [--begin VA] [--stop SYM|VA ...] [--timeout SEC] [--count N]

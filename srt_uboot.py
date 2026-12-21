@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 """The U-Boot installer for the Surface RT eMMC (design C); the command line help describes its use."""
 import argparse
 import os

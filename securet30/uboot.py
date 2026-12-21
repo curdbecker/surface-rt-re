@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 """Symbols of the U-Boot proper an emulated boot enters, from its System.map, before and after relocation."""
 import bisect
 

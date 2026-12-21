@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 """SDHCI host controller and eMMC card model, as far as the Surface RT first stage drives them.
 
 Standard SDHCI register semantics after QEMU's hw/sd (sd.c, sdhci.c): a 32-bit write to reg 0x0c issues a command

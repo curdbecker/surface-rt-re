@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: MIT OR GPL-2.0-or-later */
+/* Copyright (c) 2026 Curd Becker */
 /*
  * The design-C loader stub's contract (uboot_stub.S): where it sits on the eMMC, where it expects U-Boot, and the
  * launch marker it leaves for U-Boot. The installer (srt_uboot.py) reads this header and writes to match, checking

@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT OR GPL-2.0-or-later
+# Copyright (c) 2026 Curd Becker
 # Builds an Android v0 boot image for the Microsoft Surface RT that U-Boot can boot via "fastboot boot":
 # postmarketOS kernel (linux-postmarketos-grate), the plain (non-EFI) DTB, and a merged initramfs that drops
 # into the pmOS debug shell in "disk mode": the debug shell exposes the eMMC to the USB host as mass storage
